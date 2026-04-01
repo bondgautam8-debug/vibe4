@@ -1,0 +1,6 @@
+band,hz,use_case,mechanism,evidence_type,summary,citation
+Delta,2.0,Sleep,Slow-wave sleep / restorative deep rest,Experimental research,Associated with deep sleep and restoration.,Tononi & Cirelli (2014) Cell
+Theta,6.0,Meditation,Memory encoding / introspection,Brainwave entrainment research,Commonly studied in meditation and navigation.,O'Keefe & Recce (1993) Hippocampus
+Alpha,10.0,Relaxation,Calm wakefulness / sensory gating,Brainwave entrainment research,Often targeted in relaxation and neurofeedback.,Klimesch (1999) Brain Res Rev
+SMR,14.0,Focus,Sensorimotor rhythm / attention,Brainwave entrainment research,Used in neurofeedback protocols.,Lubar (1991)
+Gamma,40.0,Cognition,Sensory binding / integrative processing,Experimental research,Linked to cognition and experimental entrainment.,Iaccarino et al. (2016) Nature
