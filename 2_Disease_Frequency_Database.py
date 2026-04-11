@@ -1,15 +1,14 @@
 
     
+
+    
 from __future__ import annotations
 
+import pandas as pd
 import streamlit as st
 from research_engine import load_frequencies, search_frequencies
 from shared_styles import inject_css, render_disclaimer, render_sidebar_header
-from audio_generator import (
-    generate_sine_wave,
-    apply_fade,
-    audio_to_wav_bytes,
-)
+from audio_generator import generate_sine_wave, apply_fade, audio_to_wav_bytes
 
 
 def _play_frequency(freq_hz: float, duration: float = 10.0) -> bytes:
@@ -33,30 +32,31 @@ def main() -> None:
         res = search_frequencies(q, df)
         st.write(f"Found **{len(res)}** matches")
 
-        for _, row in res.iterrows():
+        for i, row in res.iterrows():
+            condition = str(row["condition"]) if "condition" in row.index else "Unknown"
+            freq_hz = row["frequency_hz"] if "frequency_hz" in row.index else None
+            evidence = str(row["evidence_type"]) if "evidence_type" in row.index else ""
+            summary = str(row["research_summary"]) if "research_summary" in row.index else ""
+
             with st.container():
                 col1, col2 = st.columns([3, 1])
 
                 with col1:
-                    st.markdown(f"### {row.get('condition', row.get('name', 'Unknown'))}")
-                    freq_val = row.get("frequency_hz", row.get("frequency", None))
-                    if freq_val is not None:
-                        st.markdown(f"🎵 **Frequency:** `{freq_val} Hz`")
-                    evidence = row.get("evidence_type", "")
+                    st.markdown(f"### {condition}")
+                    if pd.notna(freq_hz):
+                        st.markdown(f"🎵 **Frequency:** `{freq_hz} Hz`")
                     if evidence:
                         st.markdown(f"📋 **Evidence:** {evidence}")
-                    notes = row.get("notes", row.get("description", ""))
-                    if notes:
-                        st.caption(str(notes))
+                    if summary and summary != "nan":
+                        st.caption(summary)
 
                 with col2:
-                    freq_val = row.get("frequency_hz", row.get("frequency", None))
-                    if freq_val is not None:
+                    if pd.notna(freq_hz):
                         try:
-                            hz = float(str(freq_val).split("–")[0].split("-")[0].strip())
-                            if st.button(f"▶ Play {hz} Hz", key=f"play_{_}_{hz}"):
+                            hz = float(freq_hz)
+                            if st.button(f"▶ Play {hz:.1f} Hz", key=f"play_{i}"):
                                 wav = _play_frequency(hz)
-                                st.audio(wav, format="audio/wav")
+                                st.audio(wav, format="audio/wav", autoplay=True)
                         except (ValueError, TypeError):
                             st.caption("No playback")
 
